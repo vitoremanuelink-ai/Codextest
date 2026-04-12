@@ -51,6 +51,22 @@
   cursor: pointer;
 }
 
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.secondaryButton {
+  border: 1px solid var(--border-color, #cbd5e1);
+  border-radius: 10px;
+  padding: 0.7rem 0.8rem;
+  background: #fff;
+  color: var(--text-primary, #0f172a);
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .submit:disabled {
   opacity: 0.7;
   cursor: not-allowed;
@@ -137,7 +153,12 @@
     font-size: 1.1rem;
   }
 
-  .submit {
+  .actions {
+    grid-template-columns: 1fr;
+  }
+
+  .submit,
+  .secondaryButton {
     width: 100%;
   }
 }

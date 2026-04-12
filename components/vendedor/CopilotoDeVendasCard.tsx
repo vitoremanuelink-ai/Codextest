@@ -75,6 +75,24 @@ export default function CopilotoDeVendasCard() {
     }
   }
 
+  function carregarExemplo() {
+    setClienteFalou("Tá caro, eu só uso pra celular e TV. Será que compensa mesmo?");
+    setTipoCliente("novo");
+    setError("");
+    setFeedbackCopia("");
+  }
+
+  function verExemploPronto() {
+    setResultado({
+      diagnostico: "Objeção de preço com interesse médio. Cliente compara valor e utilidade no dia a dia.",
+      resposta_sugerida:
+        "Te entendo 🙂 Aqui o plano de 600MB costuma compensar mais pelo custo-benefício e estabilidade no uso da casa toda. E já entra com instalação grátis + 40 canais livres.",
+      proxima_acao: "Perguntar quantas pessoas usam a internet na casa e oferecer fechamento no plano de 600MB.",
+    });
+    setError("");
+    setFeedbackCopia("");
+  }
+
   return (
     <section className={styles.card}>
       <header className={styles.header}>
@@ -108,9 +126,17 @@ export default function CopilotoDeVendasCard() {
           </select>
         </label>
 
-        <button type="submit" disabled={loading} className={styles.submit}>
-          {loading ? "Gerando orientação..." : "Gerar orientação"}
-        </button>
+        <div className={styles.actions}>
+          <button type="button" onClick={carregarExemplo} className={styles.secondaryButton}>
+            Carregar exemplo
+          </button>
+          <button type="button" onClick={verExemploPronto} className={styles.secondaryButton}>
+            Ver resultado exemplo
+          </button>
+          <button type="submit" disabled={loading} className={styles.submit}>
+            {loading ? "Gerando orientação..." : "Gerar orientação"}
+          </button>
+        </div>
       </form>
 
       {error && (
